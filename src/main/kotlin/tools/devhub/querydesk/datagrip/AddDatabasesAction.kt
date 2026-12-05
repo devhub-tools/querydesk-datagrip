@@ -25,6 +25,10 @@ class AddDatabasesAction : AnAction() {
 
   override fun actionPerformed(event: AnActionEvent) {
     val project = event.project ?: return
+    if (!DriverJar.attach()) {
+      notify(project, "Couldn't add QueryDesk databases: the QueryDesk driver is missing from the plugin. Reinstall the QueryDesk plugin.", NotificationType.ERROR)
+      return
+    }
     val properties = PropertiesComponent.getInstance()
     val server = Messages.showInputDialog(
       project,

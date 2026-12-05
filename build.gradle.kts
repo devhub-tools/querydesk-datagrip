@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "tools.devhub.querydesk"
-version = "3.0.0"
+version = "3.2.0"
 
 repositories {
   mavenCentral()
@@ -33,11 +33,8 @@ intellijPlatform {
     }
     changeNotes = """
       <ul>
-        <li>Connect QueryDesk adds data sources for CockroachDB, TimescaleDB, Google AlloyDB, Amazon Redshift, MariaDB, TiDB, OceanBase, StarRocks and Apache Doris, which it skipped before.</li>
-        <li>CockroachDB and OceanBase data sources show their tables.</li>
-        <li>Doris, TiDB and StarRocks connect without introspection warnings.</li>
-        <li>Existing data sources pick up these fixes on the next sync.</li>
-        <li>Versioned with QueryDesk: 3.0.0 follows the QueryDesk 3.0.0 release.</li>
+        <li>Connect QueryDesk works right after installing the plugin from the Marketplace, with no IDE restart. Data sources it adds no longer fail with "No driver files provided".</li>
+        <li>If the plugin's driver is missing, Connect QueryDesk says to reinstall the plugin instead of adding data sources that can't connect.</li>
       </ul>
     """.trimIndent()
   }

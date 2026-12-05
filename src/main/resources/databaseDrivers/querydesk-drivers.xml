@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- One per engine, since a driver definition fixes DataGrip's dialect. RegisterDriverJar adds the jar. -->
+<!-- One per engine, since a driver definition fixes DataGrip's dialect. DriverJar adds the jar. -->
 <drivers>
   <driver id="querydesk-postgres" name="QueryDesk (PostgreSQL)" driver-class="com.querydesk.jdbc.QueryDeskDriver" dialect="PostgreSQL">
     <url-template name="default" template="jdbc:querydesk://{host::app.querydesk.com}[:{port}]/{database}[\?&lt;&amp;,{:identifier}={:param}&gt;]"/>

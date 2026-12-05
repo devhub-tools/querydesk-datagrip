@@ -48,6 +48,8 @@ class QueryDeskSync(private val project: Project, private val scope: CoroutineSc
     if (!running.compareAndSet(false, true)) return
     try {
       lastRun = System.currentTimeMillis()
+      // without the jar, a data source added now couldn't connect
+      if (!withContext(Dispatchers.EDT) { DriverJar.attach() }) return
       val auth = QueryDeskAuth.getInstance()
       for (server in withContext(Dispatchers.EDT) { QueryDeskDataSources.servers(project) }) {
         // signed out of that QueryDesk, or it's unreachable: its data sources stay as they are
